@@ -6,7 +6,7 @@ A 25-slide animated tribute, built by an AI agent on December 2, 2026, the day a
 
 [![Title slide of the deck](public/og.jpg)](https://warrenebuffett.vercel.app/)
 
-Add `#` and a slide number to the address to open on that slide. The calculator is slide 16: https://buffett-six.vercel.app/#16
+Add `#` and a slide number to the address to open on that slide. The calculator is slide 16: https://warrenebuffett.vercel.app/#16
 
 ## The prompt
 
