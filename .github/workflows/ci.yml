@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tool versions
+        run: node --version && python3 --version
+      - name: Scripts parse and public/index.html is the build of the sources
+        run: bash tools/check.sh
+      - name: Every picture in the deck has a credit entry
+        run: |
+          python3 - <<'EOF'
+          import json, os, re
+          credits = {c["asset"] for c in json.load(open("assets/credits.json", encoding="utf-8"))}
+          used = {"assets/" + n for n in os.listdir("assets") if n.endswith((".webp", ".svg"))}
+          src = open("src/slides.html", encoding="utf-8").read()
+          named = set(re.findall(r"\{\{IMG:([a-z0-9-]+)\}\}", src))
+          missing = sorted(a for a in used if a not in credits)
+          unused = sorted(a for a in used if os.path.splitext(os.path.basename(a))[0] not in named)
+          print("pictures:", len(used), "| credited:", len(credits), "| referenced:", len(named))
+          assert not missing, ("no credit entry", missing)
+          assert not unused, ("not used by the slides", unused)
+          EOF

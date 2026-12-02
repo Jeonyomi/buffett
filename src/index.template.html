@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>Warren E. Buffett, 1930–2026</title>
+<meta name="description" content="A celebration of the life, record and lessons of Warren E. Buffett (August 30, 1930 – December 1, 2026).">
+<meta name="theme-color" content="#0b1411">
+<link rel="canonical" href="{{SITE}}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Warren E. Buffett, 1930–2026">
+<meta property="og:title" content="Warren E. Buffett, 1930–2026: a tribute in 25 slides">
+<meta property="og:description" content="Omaha, the partnership, Berkshire Hathaway, Charlie, the letters and the giving. Every figure from his own letters and Berkshire's releases.">
+<meta property="og:url" content="{{SITE}}/">
+<meta property="og:image" content="{{SITE}}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title slide: Warren E. Buffett, August 30, 1930 to December 1, 2026">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1411'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c9a45c' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='%23c9a45c' stroke-width='1'/%3E%3C/svg%3E">
+<!--
+  Warren E. Buffett, 1930–2026 · single-file presentation · built {{BUILD}}
+  Keys: arrows / space = advance, G = overview, F = fullscreen, S = sound, Home / End. Touch: swipe or tap.
+  Built with Claude (Anthropic) on December 2, 2026. Figures and quotations come from Berkshire Hathaway's
+  letters and releases unless the slide says otherwise; slide 24 lists the sources, slide 25 the picture credits.
+  Source: {{REPO}}
+  Fonts embedded under the SIL Open Font License 1.1: Bodoni Moda (Owen Earl / indestructible type*),
+  Newsreader (Production Type), IBM Plex Mono (IBM), Courier Prime (Quote-Unquote Apps).
+  The page itself makes no network requests.
+-->
+<style>
+{{FONTS}}
+{{CSS}}
+</style>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <!-- logos print in one ink: colour fixed, opacity from darkness (white parts drop out) -->
+  <filter id="f-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .094  0 0 0 0 .137  0 0 0 0 .118  -.34 -1.144 -.1155 1.6 0"/></filter>
+  <filter id="f-ivory" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .937  0 0 0 0 .902  0 0 0 0 .812  -.34 -1.144 -.1155 1.6 0"/></filter>
+  <filter id="f-gold" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .788  0 0 0 0 .643  0 0 0 0 .361  -.34 -1.144 -.1155 1.6 0"/></filter>
+</svg>
+<div id="paper"></div>
+<div id="nightglow"></div>
+<canvas id="gl"></canvas>
+<div id="fallback"></div>
+<div id="grain"></div>
+
+<div id="frame">
+<main id="stage">
+  <div class="chrome c-tl hide"><i></i><span>Warren E. Buffett · 1930–2026</span></div>
+  <div class="chrome c-tr hide"></div>
+  <div class="chrome c-br"></div>
+  <div id="progress"></div>
+  <div id="act"><i class="ac-r ac-r1"></i><div class="ac-w"><div class="ac-l">Act</div><div class="ac-n"></div><div class="ac-t"></div></div><i class="ac-r ac-r2"></i></div>
+{{SLIDES}}
+</main>
+</div>
+
+<div id="help"><span class="only-key">arrows or space: advance &nbsp;·&nbsp; G: overview &nbsp;·&nbsp; F: fullscreen &nbsp;·&nbsp; S: sound</span><span class="only-touch">swipe or tap: advance &nbsp;·&nbsp; tap the left edge: back</span></div>
+<div id="rotate" aria-hidden="true"><svg viewBox="0 0 26 26"><rect x="8" y="3" width="10" height="20" rx="2.2"/><path d="M12 19.5h2"/></svg><span>Rotate for full size &nbsp;·&nbsp; swipe to move</span></div>
+<div id="toast"></div>
+<div id="overview"><h5>Overview · click a slide · Esc to close</h5><div class="ov-grid"></div></div>
+
+<script>
+window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push((e.message || 'error') + ' @' + (e.lineno || 0) + ':' + (e.colno || 0)); });
+const DATA = {{DATA}};
+</script>
+<script>
+{{ENGINE}}
+</script>
+<script>
+{{DECK}}
+</script>
+<script>
+{{FX}}
+</script>
+<script>
+(function boot() {
+  let started = false;
+  function go() {
+    if (started) return; started = true;
+    Engine.init(document.getElementById('gl'));
+    Deck.start();
+  }
+  const want = ['500 100px "Bodoni Moda"', 'italic 400 100px "Bodoni Moda"', '400 30px Newsreader', 'italic 400 30px Newsreader', '500 16px "IBM Plex Mono"', '400 40px "Courier Prime"'];
+  if (document.fonts && document.fonts.load) Promise.all(want.map(f => document.fonts.load(f))).then(go, go); else go();
+  setTimeout(go, 2500);
+})();
+</script>
+</body>
+</html>
