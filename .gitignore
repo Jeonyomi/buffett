@@ -1,0 +1,20 @@
+# Vercel link metadata and local environment files
+.vercel
+.env*
+
+# scratch output of tools/check.sh
+.build-check/
+
+# downloads and local work that stay out of the repository:
+# raw Commons files (tools/fetch_pictures.py), source documents, captures
+assets-raw/
+research/
+raw-fonts-css/
+dist/
+qa/
+
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
